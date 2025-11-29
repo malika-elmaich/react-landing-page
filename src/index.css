@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root{
+	--primary: #8B4513; /* Royal Brown */
+	--secondary: #D4AF37; /* Gold */
+	--accent: #F8F8F8; /* Ivory White */
+	--text-color: #2C2C2C; /* Dark Charcoal */
+}
+
+@layer base {
+	html { scroll-behavior: smooth; }
+	body {
+		@apply text-[var(--text-color)];
+		background-image: url('https://api.osoulworld.com/media/psd_image/golden_white_background_2.jpg');
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+		background-attachment: fixed;
+		font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	}
+
+	/* utility font classes */
+	.font-playfair { font-family: 'Playfair Display', serif; }
+	.font-poppins { font-family: 'Poppins', sans-serif; }
+	.font-tajawal { font-family: 'Tajawal', sans-serif; }
+}
+
+/* Gradient text helper */
+.gradient-text { background-image: linear-gradient(90deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Circular profile with 2px gold gradient border */
+.profile-ring{ display:inline-block; padding:2px; border-radius:9999px; background: linear-gradient(90deg,var(--secondary), #f7e29a); }
+.profile-ring img{ display:block; width:180px; height:180px; object-fit:cover; border-radius:9999px; box-shadow: 0 10px 25px rgba(0,0,0,0.12); }
+
+/* Gold price tag */
+.price-tag{ position:absolute; left:12px; top:12px; background: linear-gradient(90deg, #b88928, var(--secondary)); color:white; padding:6px 10px; border-radius:9999px; font-weight:600; font-size:0.85rem; box-shadow:0 6px 18px rgba(0,0,0,0.12); }
+
+/* Hover zoom for images */
+.img-zoom img{ transition: transform 300ms ease; }
+.img-zoom:hover img{ transform: scale(1.05); }
+
+/* Nav blur background helper */
+.nav-blur{ background: rgba(255,255,255,0.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.nav-link:hover{ color: var(--secondary); }
+
+/* Particles (subtle gold blobs animation) */
+.particles{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.particle{ position:absolute; width:180px; height:180px; border-radius:50%; filter:blur(28px); opacity:0.25; background: radial-gradient(circle at 30% 30%, rgba(212,175,55,0.9), rgba(212,175,55,0.4) 40%, rgba(212,175,55,0) 60%); animation: float 10s linear infinite; }
+.particle.p1{ left: 5%; top: 10%; animation-duration:12s; }
+.particle.p2{ right: 10%; top: 30%; animation-duration:14s; }
+.particle.p3{ left: 40%; bottom: 5%; animation-duration:18s; }
+@keyframes float{ 0%{ transform: translateY(0) rotate(0deg);}50%{ transform: translateY(-30px) rotate(45deg);}100%{ transform: translateY(0) rotate(0deg);} }
+
+/* small helper for soft shadow used on hero image */
+.soft-shadow{ box-shadow: 0 18px 50px rgba(0,0,0,0.12); }
+
+/* About section animations and styling */
+.about-section{ position:relative; overflow:visible; }
+.about-inner{ position:relative; padding:2.5rem; border-radius:1rem; background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9)); }
+
+/* animated gold border that draws when .in-view is added */
+.about-border{ position:absolute; inset:8px; border-radius:1rem; pointer-events:none; box-shadow: 0 0 0 2px rgba(212,175,55,0.0); transition: box-shadow 800ms ease; }
+.about-section.in-view .about-border{ box-shadow: 0 0 0 2px rgba(212,175,55,0.95), 0 12px 40px rgba(212,175,55,0.08); }
+
+/* shimmer light */
+.about-shimmer{ position:absolute; left:-30%; top:0; width:160%; height:100%; pointer-events:none; mix-blend-mode:overlay; opacity:0.18; background:linear-gradient(90deg, rgba(212,175,55,0) 0%, rgba(212,175,55,0.7) 45%, rgba(212,175,55,0) 70%); transform:translateX(-40%); transition:opacity 400ms ease; }
+.about-section.in-view .about-shimmer{ animation: shimmerMove 2200ms linear infinite; }
+@keyframes shimmerMove{ 0%{ transform:translateX(-40%) } 100%{ transform:translateX(40%) } }
+
+/* golden particles */
+.about-particles{ position:absolute; inset:0; pointer-events:none; }
+.about-particle{ position:absolute; width:16px; height:16px; border-radius:50%; background:rgba(212,175,55,0.98); filter:blur(6px); opacity:0; transform:scale(0.6); mix-blend-mode: screen; }
+.about-section.in-view .about-particle{ animation: particleFade 2200ms ease-in-out infinite; }
+@keyframes particleFade{ 0%{ opacity:0; transform:translateY(0) scale(0.6);}40%{ opacity:0.95; transform:translateY(-18px) scale(1.15);}100%{ opacity:0; transform:translateY(0) scale(0.6);} }
+
+/* sequential word reveal */
+.about-text{ display:inline-block; line-height:1.6; font-size:1.125rem; font-weight:600; }
+.title-gradient{ background-image: linear-gradient(90deg,#fff6d6,#d4af37); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:800; }
+.about-word{ display:inline-block; opacity:0; transform:translateY(8px); }
+.about-section.in-view .about-word{ animation: wordIn 480ms cubic-bezier(.22,.9,.35,1) forwards; }
+@keyframes wordIn{ to{ opacity:1; transform:translateY(0);} }
+
+/* circular image with golden glow */
+.about-image-wrap{ display:inline-block; border-radius:9999px; padding:6px; background:linear-gradient(90deg, rgba(212,175,55,0.95), rgba(255,231,150,0.8)); box-shadow: 0 10px 40px rgba(212,175,55,0.18); }
+.about-image{ width:320px; height:320px; object-fit:cover; border-radius:9999px; display:block; }
+
+/* responsive tweaks */
+@media (max-width: 768px){ .about-image{ width:220px; height:220px; } .about-inner{ padding:1.5rem; } }
+
+/* Gold frame helper used in Hero */
+.gold-frame{ border-radius:1rem; padding:0.75rem; box-shadow: 0 18px 50px rgba(0,0,0,0.06); border: 2px solid rgba(212,175,55,0.9); }
+
+
+
